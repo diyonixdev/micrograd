@@ -1,91 +1,130 @@
-# Micrograd — Neural Networks from Scratch
+# Micrograd — Understanding Neural Networks from First Principles
 
-A minimal implementation of a scalar-valued automatic differentiation engine and a small neural network library, inspired by [Andrej Karpathy's Micrograd](https://github.com/karpathy/micrograd).
+**A tiny automatic differentiation engine and neural network library built from scratch in Python.**
 
-This project explores how neural networks work internally by implementing the core concepts behind automatic differentiation, backpropagation, and gradient-based learning using Python.
+Inspired by [Andrej Karpathy's Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html), this project explores the inner workings of neural networks by implementing the fundamental mechanisms behind automatic differentiation, backpropagation, and gradient-based optimization.
 
-## 🧠 What is Micrograd?
+Rather than treating neural networks as black boxes, the goal was to understand how mathematical operations connect, how gradients flow through computational graphs, and how a network learns from data.
 
-Micrograd is a tiny autograd engine that performs automatic differentiation on scalar-valued expressions.
+---
 
-It builds a computational graph that tracks mathematical operations and calculates gradients using the chain rule and reverse-mode automatic differentiation.
+## Overview
 
-## ✨ Features
+At its core, Micrograd implements a scalar-valued autograd engine.
 
-- **Value Class:** Stores numerical values, gradients, and computational graph information.
-- **Computational Graph:** Tracks relationships between mathematical operations.
-- **Automatic Differentiation:** Computes derivatives automatically.
-- **Backpropagation:** Propagates gradients backward through the computational graph.
-- **Neural Network Components:** Implements neurons, layers, and a Multi-Layer Perceptron (MLP).
-- **Gradient Descent:** Trains neural networks by updating weights and biases.
+Every mathematical operation creates a computational graph that records how values depend on one another. Using reverse-mode automatic differentiation, the engine calculates gradients by applying the chain rule and propagating derivatives backward through the graph.
 
-## 🛠️ Technologies Used
+These gradients are then used to train a small neural network through gradient descent.
 
-- Python
-- Jupyter Notebook
-- Graphviz (for computational graph visualization)
+## Core Concepts
 
-## 📂 Project Structure
+| Concept | Implementation |
+|---|---|
+| Computational Graphs | Tracks dependencies between mathematical operations |
+| Automatic Differentiation | Computes derivatives automatically |
+| Backpropagation | Propagates gradients through the graph |
+| Chain Rule | Calculates derivatives of composed functions |
+| Neurons & Layers | Builds neural network components |
+| Multi-Layer Perceptron | Combines layers into a trainable network |
+| Gradient Descent | Updates parameters to minimize loss |
+
+## Architecture
+
+The implementation is built around a few fundamental components:
+
+**1. Value**
+
+The core building block of the autograd engine. Each Value object stores:
+- Numerical data
+- Gradient
+- Previous nodes in the computational graph
+- The operation that produced the value
+- A backward function for gradient propagation
+
+**2. Computational Graph**
+
+Mathematical operations construct a directed acyclic graph (DAG), allowing the engine to track dependencies between values.
+
+**3. Backpropagation**
+
+Starting from the output, gradients are propagated backward through the graph using the chain rule.
+
+**4. Neural Network**
+
+The autograd engine is used to construct:
+- Neurons
+- Layers
+- Multi-Layer Perceptrons (MLPs)
+
+**5. Training**
+
+The network learns through forward passes, loss calculation, backward passes, and gradient-based parameter updates.
+
+## Tech Stack
+
+- **Language:** Python
+- **Environment:** VS Code / Jupyter Notebook
+- **Visualization:** Graphviz
+
+## Project Structure
 
 ```text
 micrograd/
 │
-├── micrograd.py
-├── README.md
+├── micrograd.py       # Automatic differentiation engine
+├── README.md          # Project documentation
 └── .gitignore
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
-### 1. Clone the repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/diyonixdev/micrograd.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd micrograd
 ```
 
-### 3. Install dependencies
+### Install dependencies
 
 ```bash
 pip install graphviz
 ```
 
-For computational graph visualization, install the Graphviz system application as well:
+For computational graph visualization, install the Graphviz system application separately:
+
 https://graphviz.org/download/
 
-### 4. Run the implementation
+### Run
 
 ```bash
 python micrograd.py
 ```
 
-## 📚 Concepts Explored
+*Note: If your implementation uses a Jupyter Notebook for training or experimentation, open it in VS Code or Jupyter Notebook.*
 
-Through this project, I explored:
+## What I Learned
 
-1. Scalar-valued computational graphs.
-2. Derivatives and the chain rule.
-3. Reverse-mode automatic differentiation.
-4. Backpropagation.
-5. Neural network architecture.
-6. Loss calculation and gradient descent.
-7. Training a simple Multi-Layer Perceptron.
+Building Micrograd helped me develop a deeper understanding of:
 
-## 🎯 Learning Objective
+- How computational graphs represent mathematical expressions.
+- How derivatives are calculated using the chain rule.
+- How reverse-mode automatic differentiation works.
+- How backpropagation enables neural networks to learn.
+- How neurons and layers combine to form an MLP.
+- How gradient descent optimizes network parameters.
 
-The main objective was to understand the mathematical and computational foundations of neural networks rather than treating deep learning frameworks as black boxes.
+The biggest takeaway was understanding what actually happens behind a neural network's learning process instead of relying entirely on high-level deep learning libraries.
 
-Building this implementation helped me understand how gradients flow through a network and how parameters are optimized during training.
+## Learning Resources
 
-## 🙏 Acknowledgements
+This project was inspired by:
 
-Inspired by **Andrej Karpathy's** excellent [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) educational series and his original [Micrograd repository](https://github.com/karpathy/micrograd).
+- [Andrej Karpathy — Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html)
+- [Original Micrograd Repository](https://github.com/karpathy/micrograd)
 
 ---
 
-⭐ If you find this project useful, feel free to explore and learn from it!
+**Built as part of my journey into Deep Learning and understanding neural networks from first principles.**
+
+
